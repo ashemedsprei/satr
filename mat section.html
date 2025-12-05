@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Bluebook UI</title>
+<link rel="stylesheet" href="matstyle.css">
+<script src="matjava.js" defer></script>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="left-title">Section 2, Module 1: Math<br>
+    <span style="font-size:14px; font-weight:400;" onclick="openDirections()" style="cursor: pointer;">Directions 
+        <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="14" width="14" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: -2px;">
+            <path d="M256 294.1L383 167c9.4-9.4 24.6-9.4 33.9 0s9.3 24.6 0 34L273 345c-9.1 9.1-23.7 9.3-33.1.7L95 201.1c-4.7-4.7-7-10.9-7-17s2.3-12.3 7-17c9.4-9.4 24.6-9.4 33.9 0l127.1 127z"></path>
+        </svg>
+    </span>
+    </div>
+
+    <div style="width: 100px; margin-right: 3%; text-align:center;">
+
+        <div id="timer-time" class="timer">35:00</div>
+
+        <button id="hide-btn" class="hide1" onclick="hideTimer()">Hide</button>
+
+        <div id="timer-hidden" style="display:none; margin-top: 10px;">
+            <div style="margin-right:42%; top: 10%;">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" class="text-gray-500 text-xl cursor-pointer mb-1" height="25px" width="25px" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"></path></svg>
+            </div>
+            <button id="show-btn" class="hide2" onclick="showTimer()">Show</button>
+        </div>
+
+    </div>
+
+    <div class="notes">
+        <div class="calc">
+            <div style="margin-left: 24%; margin-top: 6%;">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 256 256" class="text-xl" height="21" width="21" xmlns="http://www.w3.org/2000/svg"><path d="M176,64v48H80V64Z" opacity="0.2"></path><path d="M80,120h96a8,8,0,0,0,8-8V64a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48A8,8,0,0,0,80,120Zm8-48h80v32H88ZM200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24Zm0,192H56V40H200ZM100,148a12,12,0,1,1-12-12A12,12,0,0,1,100,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,148Zm-80,40a12,12,0,1,1-12-12A12,12,0,0,1,100,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,188Z"></path></svg>
+            </div>
+            <span style="margin-left: 20%;">Calculator</span>
+        </div>
+        <div style="margin-right: 7%; margin-bottom: 1%;">
+            <div class="x"><span style="font-family: 'Cambria Math', serif;">X<sup>2</sup></span></div>
+            <span >Reference</span>
+        </div>
+        <div class="more">
+            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="21" width="21" xmlns="http://www.w3.org/2000/svg" style="margin-top: 24%;">
+                <path fill="none" d="M0 0h24v24H0z"></path>
+                <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path>
+            </svg>
+            <span>
+                More
+            </span>
+        </div>
+    </div>
+
+</div>
+<div class="row">
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#fbf4d0"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#fbf4d0"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div>
+    <div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div>
+    <div class="upperline" style="background-color:#fbf4d0"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div>
+    <div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#fbf4d0"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#d5ba79"></div>
+    <div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div>
+    <div class="upperline" style="background-color:#fbf4d0"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div>
+    <div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div>        
+    <div class="upperline" style="background-color:#fbf4d0"></div><div class="upperline" style="background-color:#d5ba79"></div>
+</div>
+
+<div class="main">
+
+
+    <div class="question-box">
+        <div class="question-bar">
+            <div class="question-bar1" id="questionNumber">1</div> 
+            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 384 512" class="text-lg" height="18px" width="18px" xmlns="http://www.w3.org/2000/svg">
+                <path d="M336 0H48C21.49 0 0 21.49 0 48v464l192-112 192 112V48c0-26.51-21.49-48-48-48zm0 428.43l-144-84-144 84V54a6 6 0 0 1 6-6h276c3.314 0 6 2.683 6 5.996V428.43z"></path>
+            </svg>
+            <div class="question-bar2">Mark for Review</div>
+            <div class="question-bar3">
+                <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" >
+                    <path d="M3 16v-5.5a2.5 2.5 0 0 1 5 0v5.5m0 -4h-5"></path>
+                    <path d="M12 12v6"></path>
+                    <path d="M12 6v2"></path>
+                    <path d="M16 8h3a2 2 0 1 1 0 4h-3m3 0a2 2 0 0 1 .83 3.82m-3.83 -3.82v-4"></path>
+                    <path d="M3 3l18 18"></path>
+                </svg>
+            </div>
+        </div>
+        <div class="row1">
+            <div class="upperline1" style="background-color:#d5ba79"></div><div class="upperline1" style="background-color:#757cbb"></div><div class="upperline1" style="background-color:#fbf4d0"></div>
+            <div class="upperline1" style="background-color:#d5ba79"></div><div class="upperline1" style="background-color:#757cbb"></div><div class="upperline1" style="background-color:#d5ba79"></div>
+            <div class="upperline1" style="background-color:#76c4a1"></div><div class="upperline1" style="background-color:#d5ba79"></div><div class="upperline1" style="background-color:#757cbb"></div>
+            <div class="upperline1" style="background-color:#d5ba79"></div><div class="upperline1" style="background-color:#fbf4d0"></div><div class="upperline1" style="background-color:#d5ba79"></div>
+            <div class="upperline1" style="background-color:#d5ba79"></div><div class="upperline1" style="background-color:#757cbb"></div><div class="upperline1" style="background-color:#fbf4d0"></div>
+            <div class="upperline1" style="background-color:#d5ba79"></div><div class="upperline1" style="background-color:#d5ba79"></div><div class="upperline1" style="background-color:#757cbb"></div>
+            <div class="upperline1" style="background-color:#d5ba79"></div><div class="upperline1" style="background-color:#76c4a1"></div><div class="upperline1" style="background-color:#d5ba79"></div>
+            <div class="upperline1" style="background-color:#757cbb"></div><div class="upperline1" style="background-color:#d5ba79"></div><div class="upperline1" style="background-color:#fbf4d0"></div>
+            <div class="upperline1" style="background-color:#d5ba79"></div><div class="upperline1" style="background-color:#757cbb"></div><div class="upperline1" style="background-color:#d5ba79"></div>
+        </div>
+        <div class="question-label" id="question-title">Which choice completes the text with the most logical and precise word or phrase?</div>
+
+        <div class="choice"><div class="option"><span>A</span></div><span id="choiceA">reduced</span></div>
+        <div class="choice"><div class="option"><span>B</span></div><span id="choiceB">evaluated</span></div>
+        <div class="choice"><div class="option"><span>C</span></div><span id="choiceC">determined</span></div>
+        <div class="choice"><div class="option"><span>D</span></div><span id="choiceD">acquired</span></div>
+    </div>
+
+</div>
+<div class="row3">
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div>
+    <div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#fbf4d0"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#d5ba79"></div>
+    <div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div>
+    <div class="upperline" style="background-color:#fbf4d0"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div>
+    <div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div>        
+    <div class="upperline" style="background-color:#fbf4d0"></div><div class="upperline" style="background-color:#d5ba79"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#fbf4d0"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#fbf4d0"></div>
+    <div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div>
+    <div class="upperline" style="background-color:#76c4a1"></div><div class="upperline" style="background-color:#d5ba79"></div><div class="upperline" style="background-color:#757cbb"></div><div class="upperline" style="background-color:#d5ba79"></div>
+</div>
+<div class="footer"> 
+    <div class="name">Nurislam Yerzhigit</div>
+    <div style="margin-left: 2.4%;"> 
+        <button class="question-number" id="question-number-btn"> 
+            Question 1 of 27 
+            <svg  style="margin-top: 3px;" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="14" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M256 217.9L383 345c9.4 9.4 24.6 9.4 33.9 0 9.4-9.4 9.3-24.6 0-34L273 167c-9.1-9.1-23.7-9.3-33.1-.7L95 310.9c-4.7 4.7-7 10.9-7 17s2.3 12.3 7 17c9.4 9.4 24.6 9.4 33.9 0l127.1-127z"></path></svg>
+        </button>
+    </div>
+    <div class="next-button">
+        <button class="button-style" id="back-btn" onclick="previousQuestion()">Back</button>
+        <button class="button-style" id="next-btn" onclick="nextQuestion()">Next</button>
+    </div>
+</div>
+<div id="directions-modal" class="modal">
+  <div class="modal-content">
+
+    <p class="direction-title">
+      Student-produced response directions
+    </p>
+    <ul class="directions-list">
+        <li>If you find <strong>more than one correct answer</strong>, enter only one answer.</li>
+        <li>You can enter up to 5 characters for a <strong>positive</strong> answer and up to 6 characters (including the negative sign) for a <strong>negative</strong> answer.</li>
+        <li>If your answer is a <strong>fraction</strong> that doesn't fit in the provided space, enter the decimal equivalent.</li>
+        <li>If your answer is a <strong>decimal</strong> that doesn't fit in the provided space, enter it by truncating or rounding at the fourth digit.</li>
+        <li>If your answer is a <strong>mixed number</strong> (such as 3½), enter it as an improper fraction (7/2) or its decimal equivalent (3.5).</li>
+        <li>Don't enter <strong>symbols</strong> such as a percent sign, comma, or dollar sign.</li>
+    </ul>
+    
+    <button class="close-btn" onclick="closeDirections()">Close</button>
+  </div>
+</div>
+</body>
+</html>

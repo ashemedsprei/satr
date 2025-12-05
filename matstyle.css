@@ -1,0 +1,349 @@
+body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+        background: #fff;
+        overflow: hidden;
+    }
+
+    /* Top Bar */
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 25px;
+        align-items: center;
+        height: 75px;           /* FIXED HEIGHT */
+        box-sizing: border-box;
+    }
+
+    .left-title {
+        font-weight: 400;
+        font-size: 20px;
+        font-family: Helvetica, sans-serif;
+        padding-left: 15px;
+        padding-top: 3px;
+    }
+
+    .timer {
+        font-size: 24px;
+        font-weight: 400;
+        align-self: center;
+        padding-right: 713px;
+        font-family: Helvetica, sans-serif;
+        margin-top: 4px;
+
+    }
+    .hide1{
+        font-size: 12px;
+        border-radius: 20px;
+        width: 43px;
+        height: 16px;
+        font-weight: bold;
+        background-color: white;
+        align-items: center;
+        margin-left: -40%;
+        margin-bottom: -10%; 
+        border: black solid 1px;     
+        
+    }
+    .hide2{
+        font-size: 12px;
+        border-radius: 20px;
+        width: 43px;
+        height: 16px;
+        font-weight: bold;
+        background-color: white;
+        align-items: center;
+        margin-left: -45%;
+        border: black solid 1px;     
+        
+    }
+    #timer-time {
+        font-size: 24px;
+        font-weight: 400;
+    }
+
+    #timer-hidden {
+        text-align: center;
+    }
+    .notes{
+        font-size: 12px;
+        width: 170px;
+        height: 50px;
+        letter-spacing: -0.1px;
+        display: flex;
+        align-items: center;  /* vertically aligned */      
+    }
+    .row {
+        display: flex;
+        flex-direction: row; /* default */
+        gap: 2px;            /* optional spacing */
+        margin-top: 1px;
+    }
+    .upperline{
+        width: 26px;
+        height: 2px;
+    }
+    .row1 {
+        display: flex;
+        flex-direction: row; /* default */
+        gap: 2.4px;            /* optional spacing */
+        margin-top: 1px;
+        margin-left: 45px
+    }
+    .upperline1{
+        width: 20.2px;
+        height: 2px;
+        margin-top: 0px;
+        margin-bottom: 2px;
+    }
+
+    /* Split Screen */
+    .main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: calc(100vh - 150px);
+        margin-left: 25%;
+    }
+    .row3 {
+        display: flex;
+        flex-direction: row; /* default */
+        gap: 2px;            /* optional spacing */
+    }
+    .x{
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* icon text centered */
+        font-size: 18px;    
+        margin-bottom: 3%;
+        
+    }
+    .calc{
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* icon text centered */
+        margin-right: 10%;
+    }
+    .more{
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* icon text centered */
+        margin-right: -10%;
+    }
+
+    /* Question Area */
+    .question-box {
+        padding: 35px;
+    }
+    .question-bar{
+        background-color: #E5E7EB;
+        width: 608px;
+        height: 32px;
+        margin-left: 45px;
+        margin-top: -6px;
+        display: flex;
+        flex-direction: row; /* default */
+    }
+    .question-bar1{
+        background-color: black;
+        width: 25px;
+        height: 32px;
+        align-items: center;
+        font-size: 16px;
+        color: white;
+        font-weight: 600;
+        color: white;
+        display: flex;
+        justify-content: center;   /* horizontal center */
+        align-items:center;     /* move to the top */
+        font-family: Helvetica, sans-serif;
+
+    }
+    .text-lg{
+        margin-left: 8px;
+        margin-top: 7px;
+    }
+    .question-bar2{
+        margin-top: 8px;
+        font-size: 14px;
+        font-family: Helvetica, sans-serif;
+        margin-left: 4px;
+    }
+    .question-bar3{
+        margin-left: auto;     /*  <<< pushes it to the right  */
+        border: 1px solid black;
+        width: 28px;
+        justify-content: center;   /* horizontal center */
+        align-items:center;     /* move to the top */    
+        display: flex;
+        margin-right: 8px;
+        border-radius: 4px;
+        height: 24px;
+        margin-top: 4px;
+        background-color: rgb(248, 248, 248);
+    }
+
+    .question-label {
+        font-size: 16px;
+        font-weight: 400;
+        margin-bottom: 15px;
+        margin-top: 15px;
+        width: 608px;
+        margin-left: 45px;
+        font-family: Georgia, serif;
+    }
+
+    .choice {
+        border: 1px solid #999;
+        padding: 14px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        font-size: 17px;
+        cursor: pointer;
+        transition: 0.2s;
+        width: 580px;
+        height: 20px;
+        margin-left: 45px;
+        display: flex;
+        align-items: center;   /* keeps both items vertically aligned */
+        gap: 10px; 
+        font-family: "Source Sans Pro", sans-serif;
+
+
+    }
+    .option{
+        border: black solid 1px;
+        border-radius: 100%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 600;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .option span {
+        position: relative;
+        top: -2px;           /* adjust upward */
+    }
+    .choice:hover {
+        background: #f2f2f2;
+    }
+    .choice.selected {
+        border: 1px solid #c9a74d;   /* gold border */
+    }
+
+    /* selected option circle */
+    .choice.selected .option {
+        background-color: #334DC8;   /* blue */
+        border-color: #334DC8;
+        color: white;
+    }
+
+    /* Footer */
+    .footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        padding: 12px 25px;
+
+        display: flex;
+        align-items: center;
+
+        /* 3 equal areas: left | center | right */
+        justify-content: space-between;
+
+        font-size: 18px;
+        background: white;
+    }
+
+
+    .name{
+        font-weight: 600;
+        font-family: Helvetica, sans-serif;
+        align-content: center;
+        margin-left: 15px;
+        font-size: 16px;
+    }
+    .question-number{
+        background-color: #000000;
+        width: 153px;
+        color: white;
+        border-radius: 5px;
+        height: 35px;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: Helvetica, sans-serif;
+        margin-top: 2px;
+
+    }
+    .next-button{
+        margin-right: 60px;
+        margin-bottom: 3px;
+
+    }
+    .button-style{ 
+        background-color: #334DC8;
+        color: white;
+        border-radius: 25px;
+        width: 74px;
+        height: 36px;
+        border: none;
+        font-family: Helvetica, sans-serif;
+        font-weight: 600;
+        margin-left: 10px;
+        font-size: 14px;
+    }
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .modal-content {
+        background: white;
+        width: 56.6%;
+        height: 65%;
+        font-size: 16.4px;
+        padding: 0% 1% 1% 1%;   
+        line-height: 1.6;
+        font-family: Georgia, serif;
+        border: #b6bdc8bc solid 1px;
+        position: absolute;
+        top: 10%;     /* distance from top */
+        left: 2.5%;    /* distance from left */
+    }
+
+    .close-btn {
+        background: #f7c600;
+        border: 2px solid #3d3d3d;
+        padding: 10px 28px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 14px;
+        color: black;
+        position: absolute;
+        bottom: 3%;
+        right: 1.5%;
+        width: 8%;
+        height: 8%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .direction-title{
+        margin-left: 3%;
+        font-weight: 600;
+        font-size: 16px;
+    }
+    .directions-list{
+         margin: 0;
+    padding-left: 20px;
+    font-size: 17px;
+    line-height: 1.55;
+    }
